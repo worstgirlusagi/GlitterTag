@@ -1,0 +1,34 @@
+[
+  {
+    "Author": "Usagi & Miku",
+    "Name": "GlitterTag",
+    "InternalName": "GlitterTag",
+    "AssemblyVersion": "1.0.0.0",
+    "Punchline": "Iconic Y2K & Cafe Cutie custom OC nameplate with glitter & Hue Wheel!",
+    "Description": "Transform your FFXIV character's nameplate into a custom OC aesthetic! Includes 2 curated themes (Cyber Y2K with perched cyber-tribal butterflies & glossy hearts, and Cafe Cutie with strawberries & whipped-cream ribbon bows), 9 bundled Y2K fonts, animated shimmer & 4-point star glitter, and a Glamourer Advanced-style Hue Wheel color picker. Type /glittertag or /gtag to customize!",
+    "Changelog": "v1.0.0.0: Initial release of GlitterTag with Cyber Y2K & Cafe Cutie themes, 9 Y2K fonts, Glamourer Advanced Hue Wheel color picker, and custom icon.",
+    "Tags": [
+      "nameplate",
+      "glitter",
+      "y2k",
+      "oc",
+      "cosmetic",
+      "ui",
+      "aesthetic"
+    ],
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "SupportsProfiles": true,
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LastUpdate": 1798258900,
+    "RepoUrl": "https://github.com/worstgirlusagi/GlitterTag",
+    "IconUrl": "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/images/icon.png",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip"
+  }
+]

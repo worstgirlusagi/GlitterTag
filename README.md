@@ -1,10 +1,12 @@
 # 🦋 GlitterTag (FFXIV Dalamud Plugin — API 15)
 
-Iconic **Cyber Y2K** & **Cafe Cutie** custom OC nameplate overlay for Final Fantasy XIV, featuring:
-- **2 Curated Themes:** Cyber Y2K (perched cyber-tribal butterflies & glossy hearts) and Cafe Cutie (perched strawberries & whipped-cream ribbon bows)
+Customize your Final Fantasy XIV nameplate with **cute animated icons, shimmering gradients, glitter sparkles, and Y2K vibes**!
+
+- **Cute Animated Themes** with perched ornaments & 4-point star glitter
 - **9 Bundled Y2K Fonts**
-- **Animated Shimmer & 4-Point Star Glitter**
 - **Glamourer Advanced–style Hue Wheel Color Picker**
+- **Separate Hide Vanilla Name & Hide Vanilla Title toggles**
+- **Sync & Friends** (instant 1-click Share Codes + Live Auto-Sync support)
 
 ## ✨ How to Install (Custom Plugin Repository)
 1. In FFXIV, type `/xlsettings` → **Experimental** tab → **Custom Plugin Repositories**
@@ -13,4 +15,4 @@ Iconic **Cyber Y2K** & **Cafe Cutie** custom OC nameplate overlay for Final Fant
    https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/repo.json
    ```
 3. Type `/xlplugins`, search for **GlitterTag**, and click **Install**!
-4. Type `/glittertag` (or `/gtag`) in chat to open the customization studio! 💖
+4. Type `/glittertag` (or `/gtag`) in chat to open the studio! 💖

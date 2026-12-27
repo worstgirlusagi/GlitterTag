@@ -3,7 +3,7 @@
         "Author":  "Usagi \u0026 Miku",
         "Name":  "GlitterTag",
         "InternalName":  "GlitterTag",
-        "AssemblyVersion":  "1.9.4.0",
+        "AssemblyVersion":  "1.9.4.1",
         "Description":  "Customize your FFXIV nameplate with cute animated icons, shimmering gradients, glitter sparkles, and Y2K vibes! Features a custom Windows 98 / MSN Messenger Y2K Studio UI (4 switchable skins incl. Magical Girl + live in-game preview!), automatic Camera Zoom Scaling, automatic Live Sync with MSN Online Buddy List, 23 bundled Y2K/Aero fonts (incl. Exo 2 \u0026 Comfortaa!), 16 animated themes (incl. Psychic Mew, Kuromi \u0026 Frutiger Aero!), Glamourer Advanced Hue Wheel color picker, and separate Hide Vanilla Name \u0026 Title toggles. Type /glittertag or /gtag to customize!",
         "ApplicableVersion":  "any",
         "RepoUrl":  "https://github.com/worstgirlusagi/GlitterTag",
@@ -14,7 +14,7 @@
         "LoadPriority":  0,
         "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter \u0026 Y2K vibes!",
         "AcceptsFeedback":  true,
-        "Changelog":  "v1.9.4.0: Added independent \u0027Show My Own GlitterTag\u0027 toggle (Honorific-style Viewer Mode)! New installs now start with your own tag OFF so anyone can install GlitterTag just to see friends\u0027 tags without wearing one (existing users keep their tag ON automatically!).",
+        "Changelog":  "v1.9.4.1: Turning OFF \u0027Show My Own GlitterTag\u0027 now immediately unpublishes your tag from Live Sync so nearby friends also see your vanilla name again! Plus expanded Height Above Head slider to 0.80m - 5.00m for Lalafells \u0026 giant 3m+ C+ characters.",
         "IconUrl":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/images/icon.png",
         "Tags":  [
                      "nameplate",
@@ -28,7 +28,7 @@
         "IsHide":  false,
         "IsTestingExclusive":  false,
         "DownloadCount":  0,
-        "LastUpdate":  1798407922,
+        "LastUpdate":  1798408489,
         "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip"

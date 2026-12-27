@@ -3,8 +3,8 @@
         "Author":  "Usagi \u0026 Miku",
         "Name":  "GlitterTag",
         "InternalName":  "GlitterTag",
-        "AssemblyVersion":  "1.9.1.0",
-        "Description":  "Customize your FFXIV nameplate with cute animated icons, shimmering gradients, glitter sparkles, and Y2K vibes! Features a custom Windows 98 / MSN Messenger Y2K Studio UI (4 switchable skins incl. Magical Girl + live in-game preview!), automatic Camera Zoom Scaling, automatic Live Sync with MSN Online Buddy List, 23 bundled Y2K/Aero fonts (incl. Exo 2 \u0026 Comfortaa!), 15 animated themes (incl. Kuromi \u0026 Frutiger Aero 2006!), Glamourer Advanced Hue Wheel color picker, and separate Hide Vanilla Name \u0026 Title toggles. Type /glittertag or /gtag to customize!",
+        "AssemblyVersion":  "1.9.2.0",
+        "Description":  "Customize your FFXIV nameplate with cute animated icons, shimmering gradients, glitter sparkles, and Y2K vibes! Features a custom Windows 98 / MSN Messenger Y2K Studio UI (4 switchable skins incl. Magical Girl + live in-game preview!), automatic Camera Zoom Scaling, automatic Live Sync with MSN Online Buddy List, 23 bundled Y2K/Aero fonts (incl. Exo 2 \u0026 Comfortaa!), 16 animated themes (incl. Psychic Mew, Kuromi \u0026 Frutiger Aero!), Glamourer Advanced Hue Wheel color picker, and separate Hide Vanilla Name \u0026 Title toggles. Type /glittertag or /gtag to customize!",
         "ApplicableVersion":  "any",
         "RepoUrl":  "https://github.com/worstgirlusagi/GlitterTag",
         "DalamudApiLevel":  15,
@@ -14,7 +14,7 @@
         "LoadPriority":  0,
         "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter \u0026 Y2K vibes!",
         "AcceptsFeedback":  true,
-        "Changelog":  "v1.9.1.0: Added KUROMI (animated !! Kuromi + winking Kuromi, 3D orbiting wing-flapping heart potion, pixel box-cutter, skull \u0026 black hearts) and FRUTIGER AERO (360Â° spinning glass Earth globe, 3 orbiting goldfish, MSN buddy, eternal floating bubbles \u0026 glass water droplets) + 2 new Aero fonts (Exo 2 \u0026 Comfortaa, 23 total!) + first-time installs now automatically show your own vanilla character name!",
+        "Changelog":  "v1.9.2.0: Added PSYCHIC MEW theme (16 themes total!) featuring all 27 authentic pixel-art frames synchronized to a fluid 3D figure-8 flight path with smooth front-facing turnarounds (never flies backwards!), front/behind depth sorting, and a glowing psychic stardust trail!",
         "IconUrl":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/images/icon.png",
         "Tags":  [
                      "nameplate",
@@ -28,7 +28,7 @@
         "IsHide":  false,
         "IsTestingExclusive":  false,
         "DownloadCount":  0,
-        "LastUpdate":  1798400080,
+        "LastUpdate":  1798403017,
         "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip"

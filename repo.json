@@ -2,10 +2,10 @@
     "Author":  "Usagi \u0026 Miku",
     "Name":  "GlitterTag",
     "InternalName":  "GlitterTag",
-    "AssemblyVersion":  "2.1.1.0",
+    "AssemblyVersion":  "2.1.1.1",
     "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter, Y2K vibes \u0026 GlitterPod iPod DJ player!",
     "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Honorific-style rotating titles, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and the secret GlitterPod (/gpod) Classic iPod DJ player with Pickles Playlist Editor sync, DJ Queue, Mini Lock Screen \u0026 cross-map/dungeon live audio broadcasts! Type /glittertag, /gtag, or /gpod!",
-    "Changelog":  "v2.1.1.0: GlitterPod (/gpod \u0026 MP3 button) LIVE! Authentic 6th Gen iPod Classic with 4 glossy 3D shells, 5 Y2K charms + silver chain, instant Pickles Playlist Editor integration, DJ Queue (Shuffle/Loop, zero redraw!), Mini Lock Screen with smooth transition, cross-map/dungeon live broadcasts, friend auto-discovery, LIVE DJ nameplate status, and optional Follow Sit/Doze Height toggle!",
+    "Changelog":  "v2.1.1.1: Upgraded Cyber Y2K \u0026 GlitterPod Butterfly charm to ultra-fluid 16-frame animated chrome pink butterfly!",
     "Tags":  [
                  "nameplate",
                  "glitter",
@@ -26,5 +26,5 @@
     "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
     "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
     "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
-    "LastUpdate":  1798481551
+    "LastUpdate":  1798482248
 }

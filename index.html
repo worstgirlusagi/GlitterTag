@@ -6,6 +6,9 @@
   <title>GlitterTag — FFXIV Y2K &amp; Frutiger Aero Nameplate Plugin</title>
   <meta name="description" content="Cute animated Y2K, Sanrio & Frutiger Aero nameplates for Final Fantasy XIV (Dalamud API 15) with live auto-sync, 12 letter animations, zero-login Spotify/Apple Music/YT Music/SoundCloud Now Playing & 36 classic MSN emoticons." />
   <link rel="icon" type="image/png" href="images/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@700&family=Exo+2:wght@800&family=Jacquard+12&family=Zen+Dots&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { transition: background 0.35s ease, color 0.3s ease; }
@@ -157,11 +160,11 @@
         <span>FFXIV Custom Nameplate Studio • Free &amp; Open Source</span>
       </div>
 
-      <!-- Live 60fps Interactive Theme Demo Banner -->
+      <!-- Live 60fps Interactive Theme Demo Banner (100% Authentic In-Game Sprites!) -->
       <div class="rounded-2xl overflow-hidden border border-white/30 shadow-inner bg-[#0c0717]">
-        <canvas id="heroCanvas" class="w-full block" style="height: 162px;"></canvas>
+        <canvas id="heroCanvas" class="w-full block" style="height: 205px;"></canvas>
         <div class="px-3 py-2 bg-black/60 border-t border-white/10 flex flex-wrap items-center justify-center gap-1.5 text-[11px]">
-          <span class="text-white/60 mr-1 font-semibold">Live Demo:</span>
+          <span class="text-white/60 mr-1 font-semibold">Live In-Game Demo:</span>
           <button onclick="setDemo('aero')"   data-demo="aero"   class="demo-btn px-2 py-0.5 rounded-full font-bold cursor-pointer transition">🫧 Frutiger Aero</button>
           <button onclick="setDemo('y2k')"    data-demo="y2k"    class="demo-btn px-2 py-0.5 rounded-full font-bold cursor-pointer transition">🦋 Cyber Y2K</button>
           <button onclick="setDemo('kuromi')" data-demo="kuromi" class="demo-btn px-2 py-0.5 rounded-full font-bold cursor-pointer transition">🖤 Kuromi</button>
@@ -349,47 +352,81 @@
       document.getElementById('lightbox').classList.add('hidden');
     }
 
-    // Live 60fps Interactive Multi-Theme Banner
+    // Live 60fps Authentic In-Game Sprite Banner Renderer!
     const c = document.getElementById('heroCanvas');
     const ctx = c.getContext('2d');
     let t = 0, last = performance.now();
 
+    const SPR = {};
+    const SPR_FILES = [
+      'fa_fish','fa_dolphin','fa_globe_0','fa_globe_4','fa_globe_8','fa_globe_12',
+      'fa_msn','fa_star','fa_flower','fa_leaf','fa_gold_0','fa_bubble_single',
+      'y2k_bf_0','y2k_bf_1','y2k_bf_2','y2k_bf_3','y2k_hearts_0','y2k_hearts_2',
+      'ku_mad_0','ku_mad_2','ku_char_0','ku_char_2','ku_skull2','ku_cutter_up','ku_bheart','ku_potion_0','ku_potion_2',
+      'mm_sit_0','mm_sit_2','mm_head_0','mm_head_1','mm_gem_0','mm_heart_0',
+      'mew_10','mew_11','mew_12','mew_13','mew_4','mew_17',
+      'msn_note','msn_devil','msn_rainbow','msn_moon'
+    ];
+    SPR_FILES.forEach(k => {
+      const im = new Image();
+      im.src = `images/${k}.png`;
+      SPR[k] = im;
+    });
+
+    function drawSpr(key, x, y, w, h, rot = 0, alpha = 1) {
+      const im = SPR[key];
+      if (!im || !im.complete || im.naturalWidth === 0) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+      if (rot) ctx.rotate(rot);
+      if (w < 0) { ctx.scale(-1, 1); w = -w; }
+      ctx.drawImage(im, -w * 0.5, -h * 0.5, w, h);
+      ctx.restore();
+    }
+
     const DEMOS = {
       aero: {
-        word: 'GlitterTag', sub: 'Listening to Charli xcx - 360', icon: '🎵',
-        c1: '#38bdf8', c2: '#e0f2fe', outline: '#082f49', glow: 'rgba(56,189,248,0.85)',
-        dot: '#ff4da6', pillBg: 'rgba(56,189,248,0.28)', pillBorder: 'rgba(224,242,254,0.88)',
-        bg1: '#071524', bg2: '#0d2942', fx: 'bubbles'
+        word: 'GlitterTag', font: '800 40px "Exo 2", sans-serif',
+        sub: 'Listening to Charli xcx - 360', msn: 'msn_note',
+        c1: '#38bdf8', c2: '#d9f99d', outline: '#074066', glow: 'rgba(56,189,248,0.92)',
+        dot: '#ff4da6', pillBg: 'rgba(56,189,248,0.32)', pillBorder: 'rgba(224,242,254,0.90)',
+        bg1: '#071524', bg2: '#0d2942'
       },
       y2k: {
-        word: 'Usagi', sub: 'Listening to NewJeans - Super Shy', icon: '🎵',
-        c1: '#ff2da8', c2: '#fff0fa', outline: '#2a041a', glow: 'rgba(255,45,168,0.88)',
-        dot: '#ff4da6', pillBg: 'rgba(255,45,168,0.24)', pillBorder: 'rgba(255,168,220,0.85)',
-        bg1: '#140618', bg2: '#260b2c', fx: 'hearts'
+        word: 'Usagi', font: '400 40px "Zen Dots", sans-serif',
+        sub: 'Listening to NewJeans - Super Shy', msn: 'msn_note',
+        c1: '#ff1e9c', c2: '#fff0fa', outline: '#2a041a', glow: 'rgba(255,45,168,0.90)',
+        dot: '#ff4da6', pillBg: null, pillBorder: null,
+        bg1: '#140618', bg2: '#260b2c'
       },
       kuromi: {
-        word: 'Kuromi', sub: 'In RP', icon: '😈',
-        c1: '#c084fc', c2: '#ff3d9a', outline: '#190426', glow: 'rgba(192,132,252,0.88)',
-        dot: '#22d35b', pillBg: 'rgba(20,8,34,0.75)', pillBorder: 'rgba(192,132,252,0.85)',
-        bg1: '#0d0618', bg2: '#1f0a30', fx: 'stars'
+        word: 'Kuromi', font: '700 42px "DynaPuff", sans-serif',
+        sub: 'In RP', msn: 'msn_devil',
+        c1: '#c084fc', c2: '#ff3d9a', outline: '#1c0529', glow: 'rgba(192,132,252,0.92)',
+        dot: '#22d35b', pillBg: null, pillBorder: null,
+        bg1: '#0d0618', bg2: '#1f0a30'
       },
       melody: {
-        word: 'Milo', sub: 'Listening to Doja Cat - slide', icon: '🌈',
-        c1: '#ff85c0', c2: '#fff7fb', outline: '#521436', glow: 'rgba(255,133,192,0.90)',
-        dot: '#ff4da6', pillBg: 'rgba(255,180,220,0.32)', pillBorder: 'rgba(255,235,245,0.90)',
-        bg1: '#1a0a18', bg2: '#2d1228', fx: 'hearts'
+        word: 'milo', font: '700 42px "DynaPuff", sans-serif',
+        sub: 'Listening to Doja Cat - slide', msn: 'msn_rainbow',
+        c1: '#ff8fcc', c2: '#fff7fc', outline: '#8f245c', glow: 'rgba(255,178,219,0.92)',
+        dot: '#ff4da6', pillBg: null, pillBorder: null,
+        bg1: '#1a0a18', bg2: '#2d1228'
       },
       mew: {
-        word: 'Psychic Mew', sub: 'AFK', icon: '🌙',
-        c1: '#ff9ad5', c2: '#7dd3fc', outline: '#290826', glow: 'rgba(255,154,213,0.88)',
+        word: 'Usagi', font: '700 42px "DynaPuff", sans-serif',
+        sub: 'AFK', msn: 'msn_moon',
+        c1: '#ff99d6', c2: '#7dd3fc', outline: '#3b0d38', glow: 'rgba(255,140,210,0.92)',
         dot: '#facc15', pillBg: null, pillBorder: null,
-        bg1: '#120820', bg2: '#1e1036', fx: 'orbit'
+        bg1: '#120820', bg2: '#1e1036'
       },
       hacked: {
-        word: 'Hacked', sub: 'Listening to Bladee - Be Nice 2 Me', icon: '🎵',
-        c1: '#00ff9d', c2: '#ff1e9c', outline: '#04120c', glow: 'rgba(0,255,157,0.75)',
-        dot: '#00ff9d', pillBg: 'rgba(6,14,12,0.78)', pillBorder: 'rgba(0,255,157,0.80)',
-        bg1: '#050c0a', bg2: '#0d1b18', fx: 'hacked'
+        word: 'Usagi', font: '400 54px "Jacquard 12", serif',
+        sub: 'Listening to Bladee - Be Nice 2 Me', msn: 'msn_note',
+        c1: '#00ff9d', c2: '#ff1e9c', outline: '#04120c', glow: 'rgba(0,255,157,0.82)',
+        dot: '#00ff9d', pillBg: 'rgba(6,14,12,0.72)', pillBorder: 'rgba(0,255,157,0.82)',
+        bg1: '#050c0a', bg2: '#0d1b18'
       }
     };
 
@@ -408,7 +445,7 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = c.getBoundingClientRect().width || 600;
       c.width = Math.floor(w * dpr);
-      c.height = Math.floor(162 * dpr);
+      c.height = Math.floor(205 * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     window.addEventListener('resize', resize);
@@ -426,23 +463,31 @@
       ctx.restore();
     }
 
-    function drawBubble(x, y, r, a) {
-      ctx.save();
-      ctx.globalAlpha = a;
-      ctx.fillStyle = 'rgba(125,211,252,0.22)';
-      ctx.strokeStyle = 'rgba(224,242,254,0.85)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(x - r*0.32, y - r*0.32, r*0.25, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
     const HACK_CHARS = '#@%01$X!&?*/+';
+
+    function drawMewSprite(cx, cy, tw, frontPass) {
+      const a = t * 1.15;
+      const depth = Math.sin(a);
+      if (frontPass ? (depth <= 0) : (depth > 0)) return;
+      const rx = Math.max(tw * 0.65 + 34, 92);
+      const ry = 36;
+      const ox = Math.cos(a) * rx;
+      const oy = depth * ry + Math.sin(2 * a) * 7;
+      const vx = -Math.sin(a);
+      const sc = 0.82 + 0.28 * (depth * 0.5 + 0.5);
+      // Trail sparkles behind Mew
+      for (let k = 1; k <= 5; k++) {
+        const pa = a - k * 0.16;
+        const px = cx + Math.cos(pa) * rx;
+        const py = cy + Math.sin(pa) * ry + Math.sin(2 * pa) * 7;
+        drawStar(px, py, (6 - k * 0.7), (1 - k / 6) * 0.85, k % 2 === 0 ? '#7dd3fc' : '#ff99d6');
+      }
+      const frames = ['mew_10','mew_11','mew_12','mew_13'];
+      let key = frames[Math.floor(t * 7) % 4];
+      if (Math.abs(vx) < 0.25) key = vx >= 0 ? 'mew_4' : 'mew_17';
+      const flip = vx >= 0 ? -1 : 1;
+      drawSpr(key, cx + ox, cy + oy, 64 * sc * flip, 56 * sc, Math.cos(a) * 0.14);
+    }
 
     function loop(now) {
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -450,8 +495,11 @@
       t += dt;
 
       const W = c.getBoundingClientRect().width || 600;
-      const H = 162;
+      const H = 205;
       const d = DEMOS[curDemo];
+      const cxMid = W * 0.5;
+      const cyMid = 84;
+      const bob = Math.sin(t * 2.8) * 3.0;
 
       const bg = ctx.createLinearGradient(0, 0, W, H);
       bg.addColorStop(0, d.bg1);
@@ -460,66 +508,81 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      for (let i = 0; i < 16; i++) {
-        const sx = ((i * 71 + t * (14 + (i % 4) * 4)) % (W + 24)) - 12;
+      // Ambient sparkles
+      for (let i = 0; i < 14; i++) {
+        const sx = ((i * 71 + t * (12 + (i % 4) * 4)) % (W + 24)) - 12;
         const sy = 14 + ((i * 43) % (H - 28)) + Math.sin(t * 2 + i) * 5;
-        const tw = 0.25 + 0.65 * Math.abs(Math.sin(t * 3 + i * 1.4));
-        if (d.fx === 'bubbles') {
-          const prog = ((t * 0.35 + i * 0.17) % 1);
-          drawBubble(sx, H - prog * H, 4 + (i % 4) * 2, Math.sin(prog * Math.PI) * 0.85);
-        } else {
-          drawStar(sx, sy, 3 + (i % 3) * 1.5, tw, i % 2 === 0 ? d.c1 : d.c2);
-        }
+        const twk = 0.22 + 0.65 * Math.abs(Math.sin(t * 3 + i * 1.4));
+        drawStar(sx, sy, 3 + (i % 3) * 1.4, twk, i % 2 === 0 ? d.c1 : d.c2);
       }
 
+      ctx.font = d.font;
       const word = d.word;
-      ctx.font = '900 40px "Segoe UI", system-ui, sans-serif';
       const tw = ctx.measureText(word).width;
-      const py = 24;
-      const ph = 58;
+      const leftX = cxMid - tw * 0.5;
+      const rightX = cxMid + tw * 0.5;
+      const textH = 44;
+      const topY = cyMid - textH * 0.5;
 
+      // === BACKGROUND ORNAMENT PASS (exact in-game order!) ===
+      if (curDemo === 'y2k' || curDemo === 'melody') {
+        const hf = (Math.floor(t * 3.2) & 1) ? 'y2k_hearts_2' : 'y2k_hearts_0';
+        drawSpr(hf, leftX + 6, cyMid + 4 + bob, 60, 72, -0.10);
+        drawSpr(hf, rightX - 6, cyMid - 4 - bob, 56, 68, 0.12);
+      } else if (curDemo === 'aero') {
+        for (let b = 0; b < 8; b++) {
+          const prog = ((t * 0.28 + b * 0.19) % 1);
+          const bx = leftX - 40 + ((b * 47 % 100) / 100) * (tw + 80) + prog * 28;
+          const by = cyMid + 42 - prog * 95;
+          drawSpr('fa_bubble_single', bx, by, 14 + (b % 3) * 5, 14 + (b % 3) * 5, 0, Math.sin(prog * Math.PI) * 0.85);
+        }
+        drawSpr('fa_star', cxMid, topY - 12 + bob * 0.6, 38, 38, -0.14, 0.94);
+        const fa = t * 0.72;
+        if (Math.sin(fa) <= 0) {
+          const flip = (-Math.sin(fa) >= 0) ? 1 : -1;
+          drawSpr('fa_gold_0', cxMid + Math.cos(fa) * (tw * 0.62 + 30), cyMid + Math.sin(fa) * 28, 38 * flip, 31, Math.cos(fa) * 0.15);
+        }
+      } else if (curDemo === 'kuromi') {
+        const pa = t * 1.15;
+        if (Math.sin(pa) <= 0) {
+          const pk = (Math.floor(t * 5) & 1) ? 'ku_potion_2' : 'ku_potion_0';
+          drawSpr(pk, cxMid + Math.cos(pa) * (tw * 0.6 + 26), cyMid + Math.sin(pa) * 26, 46, 36, -Math.sin(pa) * 0.22);
+        }
+      } else if (curDemo === 'mew') {
+        drawMewSprite(cxMid, cyMid, tw, false);
+      }
+
+      // Optional Glossy Pill Backdrop
       if (d.pillBg) {
-        const px = (W - tw) * 0.5 - 26;
-        const pw = tw + 52;
+        const px = leftX - 24, py = topY - 8, pw = tw + 48, ph = textH + 16;
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(px, py, pw, ph, 29);
-        ctx.fillStyle = d.pillBg;
-        ctx.fill();
-        ctx.strokeStyle = d.pillBorder;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
+        ctx.roundRect(px, py, pw, ph, ph * 0.5);
+        ctx.fillStyle = d.pillBg; ctx.fill();
+        ctx.strokeStyle = d.pillBorder; ctx.lineWidth = 1.6; ctx.stroke();
         ctx.beginPath();
-        ctx.roundRect(px + 10, py + 3, pw - 20, ph * 0.44, 15);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
-        ctx.fill();
+        ctx.roundRect(px + 10, py + 3, pw - 20, ph * 0.44, 14);
+        ctx.fillStyle = 'rgba(255,255,255,0.30)'; ctx.fill();
         ctx.restore();
       }
 
-      if (d.fx === 'orbit') {
-        const oa = t * 1.8;
-        const ox = W * 0.5 + Math.cos(oa) * (tw * 0.62 + 22);
-        const oy = py + ph * 0.5 + Math.sin(oa) * 26;
-        drawStar(ox, oy, 9, 0.95, '#ff9ad5');
-        drawStar(ox - Math.cos(oa - 0.3) * 14, oy - Math.sin(oa - 0.3) * 8, 5, 0.7, '#7dd3fc');
-      }
-
+      // === ANIMATED NAME TEXT ===
+      ctx.font = d.font;
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
-      let cx = (W - tw) * 0.5;
+      let cx = leftX;
       const tickFast = Math.floor(t * 18);
-      const hackBurst = d.fx === 'hacked' && ((t * 1.35) % 1.0) > 0.52;
+      const hackBurst = curDemo === 'hacked' && ((t * 1.35) % 1.0) > 0.52;
 
       for (let i = 0; i < word.length; i++) {
         let ch = word[i];
         const cw = ctx.measureText(ch).width;
-        let ox = 0, oy = Math.sin(t * 3.2 - i * 0.55) * 3.2;
+        let ox = 0, oy = curDemo === 'aero' ? Math.sin(t * 2.8 - i * 0.55) * 2.5 : 0;
         const mix = 0.5 + 0.5 * Math.sin(t * 3.5 - i * 0.6);
         let fillCol = mix > 0.55 ? d.c2 : d.c1;
 
-        if (d.fx === 'hacked') {
+        if (curDemo === 'hacked') {
           const h = ((i * 97 + tickFast * 37) & 31);
-          oy = 0;
           if (hackBurst && h < 7) {
             ch = HACK_CHARS[(i * 13 + tickFast) % HACK_CHARS.length];
             ox = ((h % 5) - 2) * 3.0;
@@ -528,9 +591,9 @@
           }
           if (hackBurst || h < 5) {
             ctx.save();
-            ctx.globalAlpha = 0.78;
-            ctx.fillStyle = '#00f0ff'; ctx.fillText(ch, cx + ox - 3, py + ph * 0.52 + oy);
-            ctx.fillStyle = '#ff1e9c'; ctx.fillText(ch, cx + ox + 3, py + ph * 0.52 + oy);
+            ctx.globalAlpha = 0.80;
+            ctx.fillStyle = '#00f0ff'; ctx.fillText(ch, cx + ox - 3, cyMid + oy);
+            ctx.fillStyle = '#ff1e9c'; ctx.fillText(ch, cx + ox + 3, cyMid + oy);
             ctx.restore();
           }
         }
@@ -538,53 +601,89 @@
         ctx.save();
         ctx.shadowColor = d.glow;
         ctx.shadowBlur = 14;
-        ctx.lineWidth = 5;
+        ctx.lineWidth = 6;
+        ctx.lineJoin = 'round';
         ctx.strokeStyle = d.outline;
-        ctx.strokeText(ch, cx + ox, py + ph * 0.52 + oy);
+        ctx.strokeText(ch, cx + ox, cyMid + oy);
         ctx.fillStyle = fillCol;
-        ctx.fillText(ch, cx + ox, py + ph * 0.52 + oy);
+        ctx.fillText(ch, cx + ox, cyMid + oy);
         ctx.restore();
         cx += cw;
       }
 
-      const fullStatus = `${d.icon} ${d.sub}`;
+      // === FOREGROUND ORNAMENT PASS (exact in-game sprites!) ===
+      if (curDemo === 'y2k') {
+        const bfL = `y2k_bf_${Math.floor(t * 4.5) & 3}`;
+        const bfR = `y2k_bf_${(Math.floor(t * 4.5) + 1) & 3}`;
+        drawSpr(bfL, leftX - 24, topY - 6 + bob * 0.5, 56, 76, -0.14);
+        drawSpr(bfR, rightX + 26, topY - 6 - bob * 0.5, -56, 76, 0.14);
+      } else if (curDemo === 'aero') {
+        const gf = ['fa_globe_0','fa_globe_4','fa_globe_8','fa_globe_12'][Math.floor(t * 3.5) & 3];
+        drawSpr('fa_msn',     leftX + 6,   topY - 14 - bob * 0.4, 34, 34, -0.12);
+        drawSpr('fa_fish',    leftX - 32,  cyMid + 2 + bob * 0.45, 50, 50, -0.10);
+        drawSpr('fa_dolphin', rightX + 34, cyMid - 2 - bob * 0.45, 56, 48, 0.10);
+        drawSpr(gf,           leftX - 18,  topY + textH + 12 - bob * 0.35, 42, 42, 0);
+        drawSpr('fa_leaf',    leftX + 16,  topY + textH + 14 + bob * 0.35, 32, 32, 0.22);
+        drawSpr('fa_flower',  rightX + 14, topY + textH + 12 + bob * 0.4,  38, 38, 0.20);
+        const fa = t * 0.72;
+        if (Math.sin(fa) > 0) {
+          const flip = (-Math.sin(fa) >= 0) ? 1 : -1;
+          drawSpr('fa_gold_0', cxMid + Math.cos(fa) * (tw * 0.62 + 30), cyMid + Math.sin(fa) * 28, 42 * flip, 34, Math.cos(fa) * 0.15);
+        }
+      } else if (curDemo === 'kuromi') {
+        const km = (Math.floor(t * 4.5) & 1) ? 'ku_mad_2' : 'ku_mad_0';
+        const kw = (Math.floor(t * 2.4) & 1) ? 'ku_char_2' : 'ku_char_0';
+        drawSpr(km, leftX - 34, cyMid + 4, 60, 60, -0.07);
+        drawSpr(kw, rightX + 34, cyMid + 4, 56, 56, 0.08);
+        drawSpr('ku_skull2',    leftX - 6,   topY - 14 - bob * 0.4, 32, 32, -0.18);
+        drawSpr('ku_cutter_up', rightX + 14, topY - 16 + bob * 0.45, 46, 31, -0.14);
+        drawSpr('ku_bheart',    leftX + tw * 0.26, topY - 12 + bob * 0.5, 20, 17, -0.20);
+        drawSpr('ku_bheart',    leftX + tw * 0.74, topY - 10 - bob * 0.45, 18, 15, 0.20);
+        const pa = t * 1.15;
+        if (Math.sin(pa) > 0) {
+          const pk = (Math.floor(t * 5) & 1) ? 'ku_potion_2' : 'ku_potion_0';
+          drawSpr(pk, cxMid + Math.cos(pa) * (tw * 0.6 + 26), cyMid + Math.sin(pa) * 26, 50, 40, -Math.sin(pa) * 0.22);
+        }
+      } else if (curDemo === 'melody') {
+        const ms = (Math.floor(t * 3.0) & 1) ? 'mm_sit_2' : 'mm_sit_0';
+        const mh = (Math.floor(t * 2.4) & 1) ? 'mm_head_1' : 'mm_head_0';
+        drawSpr(ms,          leftX - 28,  cyMid + 2 + bob * 0.45, 46, 58, -0.12);
+        drawSpr('mm_gem_0',  leftX + 8,   topY - 14 - bob * 0.45, 32, 26, -0.22);
+        drawSpr(mh,          rightX + 24, topY - 6 + bob * 0.5,   42, 42, 0.18);
+        drawSpr('mm_heart_0',rightX + 16, topY + textH + 6 - bob * 0.45, 28, 30, 0.24);
+      } else if (curDemo === 'mew') {
+        drawMewSprite(cxMid, cyMid, tw, true);
+      }
+
+      // === AUTHENTIC MSN STATUS PILL (Colored Dot + Real MSN Emoticon PNG + Status Text) ===
       ctx.font = '600 13px "Segoe UI", system-ui, sans-serif';
-      const txtW = ctx.measureText(fullStatus).width;
-      const dotR = 4.5, padX = 12, dotGap = 8;
-      const pillW = padX + dotR * 2 + dotGap + txtW + padX;
-      const pillH = 26;
+      const txtW = ctx.measureText(d.sub).width;
+      const dotR = 4.5, padX = 12, dotGap = 7, iconSz = 17, iconGap = 6;
+      const pillW = padX + dotR * 2 + dotGap + iconSz + iconGap + txtW + padX;
+      const pillH = 28;
       const sx = (W - pillW) * 0.5;
-      const sy = 98;
+      const sy = 152;
       const midY = sy + pillH * 0.5;
 
       ctx.save();
       ctx.beginPath();
       ctx.roundRect(sx, sy, pillW, pillH, pillH * 0.5);
-      ctx.fillStyle = 'rgba(12, 8, 24, 0.84)';
-      ctx.fill();
-      ctx.strokeStyle = d.dot;
-      ctx.lineWidth = 1.3;
-      ctx.stroke();
+      ctx.fillStyle = 'rgba(12, 8, 24, 0.84)'; ctx.fill();
+      ctx.strokeStyle = d.dot; ctx.lineWidth = 1.3; ctx.stroke();
 
       const pulse = 0.85 + 0.15 * Math.sin(t * 4.5);
       const dotX = sx + padX + dotR;
-      ctx.beginPath();
-      ctx.arc(dotX, midY, 6.5 * pulse, 0, Math.PI * 2);
-      ctx.fillStyle = d.dot + '44';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(dotX, midY, dotR, 0, Math.PI * 2);
-      ctx.fillStyle = d.dot;
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(dotX - 1.4, midY - 1.4, 1.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(dotX, midY, 6.5 * pulse, 0, Math.PI * 2); ctx.fillStyle = d.dot + '44'; ctx.fill();
+      ctx.beginPath(); ctx.arc(dotX, midY, dotR, 0, Math.PI * 2); ctx.fillStyle = d.dot; ctx.fill();
+      ctx.beginPath(); ctx.arc(dotX - 1.4, midY - 1.4, 1.5, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
+
+      const iconX = dotX + dotR + dotGap + iconSz * 0.5;
+      drawSpr(d.msn, iconX, midY, iconSz, iconSz, 0, 1);
 
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
       ctx.fillStyle = '#fff5fb';
-      ctx.fillText(fullStatus, dotX + dotR + dotGap, midY + 0.5);
+      ctx.fillText(d.sub, iconX + iconSz * 0.5 + iconGap, midY + 0.5);
       ctx.restore();
 
       requestAnimationFrame(loop);

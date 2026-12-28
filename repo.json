@@ -3,8 +3,8 @@
         "Author":  "Usagi \u0026 Miku",
         "Name":  "GlitterTag",
         "InternalName":  "GlitterTag",
-        "AssemblyVersion":  "2.0.2.0",
-        "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Honorific-style rotating titles, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and Y2K/Frutiger Aero vibes! Features 5 switchable Studio UI skins (incl. Apple iOS Liquid Glass Aero \u0026 Magical Girl), automatic Camera Zoom Scaling, FFXIV QoL (Auto-Hide in Combat/Duty \u0026 /gpose toggle), Saved Presets, Copy Style Only, 23 bundled fonts, and 16 animated themes. Type /glittertag or /gtag to customize!",
+        "AssemblyVersion":  "2.1.0.0",
+        "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Honorific-style rotating titles, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and a secret Y2K iPod (GlitterPod /gpod) for Penumbra .scd music queues \u0026 live synced DJ broadcasts! Features 5 switchable Studio UI skins (incl. Apple iOS Liquid Glass Aero \u0026 Magical Girl), automatic Camera Zoom Scaling, FFXIV QoL, Saved Presets, Copy Style Only, 23 bundled fonts, and 16 animated themes. Type /glittertag or /gtag to customize!",
         "ApplicableVersion":  "any",
         "RepoUrl":  "https://github.com/worstgirlusagi/GlitterTag",
         "DalamudApiLevel":  15,
@@ -14,7 +14,7 @@
         "LoadPriority":  0,
         "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter \u0026 Y2K vibes!",
         "AcceptsFeedback":  true,
-        "Changelog":  "v2.0.2.0 Bugfix \u0026 Smoothness Pass: Fixed ImGui assertion warning in Colors tab, eliminated 390ms UI hitches when dragging sliders/Hue Wheel via debounced config saves, made Media Player Filter switching instant \u0026 non-blocking, removed per-frame UI allocations, and added null-safety guards for v1.x migrations!",
+        "Changelog":  "v2.1.0.0 GLITTERPOD UPDATE: Added secret clickable \u0027MP3\u0027 iPod Easter Egg (/gpod) in Y2K iPod Classic style (4 shell colors: Pink, Silver, Aero, Midnight)! Browse Penumbra .scd music mods (like DJ Pickle / Nightlife+), build a DJ Queue with Up/Down reordering \u0026 Auto-Next, or paste stream URLs to broadcast live synced audio to nearby friends with independent volume \u0026 Distance Fade!",
         "IconUrl":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/images/icon.png",
         "Tags":  [
                      "nameplate",
@@ -28,7 +28,7 @@
         "IsHide":  false,
         "IsTestingExclusive":  false,
         "DownloadCount":  0,
-        "LastUpdate":  1798414061,
+        "LastUpdate":  1798426744,
         "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip"

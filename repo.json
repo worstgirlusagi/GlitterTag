@@ -3,8 +3,8 @@
         "Author":  "Usagi \u0026 Miku",
         "Name":  "GlitterTag",
         "InternalName":  "GlitterTag",
-        "AssemblyVersion":  "1.9.4.2",
-        "Description":  "Customize your FFXIV nameplate with cute animated icons, shimmering gradients, glitter sparkles, and Y2K vibes! Features a custom Windows 98 / MSN Messenger Y2K Studio UI (4 switchable skins incl. Magical Girl + live in-game preview!), automatic Camera Zoom Scaling, automatic Live Sync with MSN Online Buddy List, 23 bundled Y2K/Aero fonts (incl. Exo 2 \u0026 Comfortaa!), 16 animated themes (incl. Psychic Mew, Kuromi \u0026 Frutiger Aero!), Glamourer Advanced Hue Wheel color picker, and separate Hide Vanilla Name \u0026 Title toggles. Type /glittertag or /gtag to customize!",
+        "AssemblyVersion":  "2.0.0.0",
+        "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and Y2K/Frutiger Aero vibes! Features 5 switchable Studio UI skins (incl. Apple iOS Liquid Glass Aero \u0026 Magical Girl), automatic Camera Zoom Scaling, FFXIV QoL (Auto-Hide in Combat/Duty \u0026 /gpose toggle), Saved Presets, Copy Style Only, 23 bundled fonts, and 16 animated themes. Type /glittertag or /gtag to customize!",
         "ApplicableVersion":  "any",
         "RepoUrl":  "https://github.com/worstgirlusagi/GlitterTag",
         "DalamudApiLevel":  15,
@@ -14,7 +14,7 @@
         "LoadPriority":  0,
         "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter \u0026 Y2K vibes!",
         "AcceptsFeedback":  true,
-        "Changelog":  "v1.9.4.2: Faster Live Unpublish propagation (~6s poll + 0ms unpublish cooldown + 15s Worker RAM cache) so turning OFF \u0027Show My Own GlitterTag\u0027 hides your tag for all nearby friends almost instantly!",
+        "Changelog":  "v2.0.0.0 MAJOR UPDATE: 12 Letter Animations (incl. Hacked Ultra Glitch, Bass Drop, Cyber Type, Kawaii Bounce, Cyber Decode, Floating Dream \u0026 Jelly Wobble!), Mix \u0026 Match Ornaments + Optional Glossy Backdrops, FFXIV QoL (Auto-Hide in Combat/Duty, /gpose toggle, live MSN status dots), Zero-login Spotify/Apple Music/YT Music/SoundCloud Now Playing (\u0027Listening to Artist - Song\u0027) + 36 Classic MSN Emoticons \u0026 Custom Dot Color, Frutiger Aero iOS Liquid Glass 5th Window Skin, and Saved Presets + Copy Style Only!",
         "IconUrl":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/images/icon.png",
         "Tags":  [
                      "nameplate",
@@ -28,7 +28,7 @@
         "IsHide":  false,
         "IsTestingExclusive":  false,
         "DownloadCount":  0,
-        "LastUpdate":  1798409055,
+        "LastUpdate":  1798400070,
         "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip"

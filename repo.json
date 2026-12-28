@@ -3,8 +3,8 @@
         "Author":  "Usagi \u0026 Miku",
         "Name":  "GlitterTag",
         "InternalName":  "GlitterTag",
-        "AssemblyVersion":  "2.0.0.0",
-        "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and Y2K/Frutiger Aero vibes! Features 5 switchable Studio UI skins (incl. Apple iOS Liquid Glass Aero \u0026 Magical Girl), automatic Camera Zoom Scaling, FFXIV QoL (Auto-Hide in Combat/Duty \u0026 /gpose toggle), Saved Presets, Copy Style Only, 23 bundled fonts, and 16 animated themes. Type /glittertag or /gtag to customize!",
+        "AssemblyVersion":  "2.0.1.0",
+        "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Honorific-style rotating titles, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and Y2K/Frutiger Aero vibes! Features 5 switchable Studio UI skins (incl. Apple iOS Liquid Glass Aero \u0026 Magical Girl), automatic Camera Zoom Scaling, FFXIV QoL (Auto-Hide in Combat/Duty \u0026 /gpose toggle), Saved Presets, Copy Style Only, 23 bundled fonts, and 16 animated themes. Type /glittertag or /gtag to customize!",
         "ApplicableVersion":  "any",
         "RepoUrl":  "https://github.com/worstgirlusagi/GlitterTag",
         "DalamudApiLevel":  15,
@@ -14,7 +14,7 @@
         "LoadPriority":  0,
         "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter \u0026 Y2K vibes!",
         "AcceptsFeedback":  true,
-        "Changelog":  "v2.0.0.0 MAJOR UPDATE: 12 Letter Animations (incl. Hacked Ultra Glitch, Bass Drop, Cyber Type, Kawaii Bounce, Cyber Decode, Floating Dream \u0026 Jelly Wobble!), Mix \u0026 Match Ornaments + Optional Glossy Backdrops, FFXIV QoL (Auto-Hide in Combat/Duty, /gpose toggle, live MSN status dots), Zero-login Spotify/Apple Music/YT Music/SoundCloud Now Playing (\u0027Listening to Artist - Song\u0027) + 36 Classic MSN Emoticons \u0026 Custom Dot Color, Frutiger Aero iOS Liquid Glass 5th Window Skin, and Saved Presets + Copy Style Only!",
+        "Changelog":  "v2.0.1.0: Added Honorific-style Title Rotation (cycle up to 10 titles smoothly with 3s-60s interval, synced live to friends with zero extra server load!) + Fixed custom subtitle text being overwritten when switching themes (your custom text/Aethergram now stays saved permanently!).",
         "IconUrl":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/images/icon.png",
         "Tags":  [
                      "nameplate",
@@ -28,7 +28,7 @@
         "IsHide":  false,
         "IsTestingExclusive":  false,
         "DownloadCount":  0,
-        "LastUpdate":  1798400070,
+        "LastUpdate":  1798412086,
         "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip"

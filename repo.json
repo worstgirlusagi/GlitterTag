@@ -2,10 +2,10 @@
     "Author":  "Usagi \u0026 Miku",
     "Name":  "GlitterTag",
     "InternalName":  "GlitterTag",
-    "AssemblyVersion":  "2.1.1.2",
+    "AssemblyVersion":  "2.1.2.0",
     "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter, Y2K vibes \u0026 GlitterPod iPod DJ player!",
     "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Honorific-style rotating titles, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and the secret GlitterPod (/gpod) Classic iPod DJ player with Pickles Playlist Editor sync, DJ Queue, Mini Lock Screen \u0026 cross-map/dungeon live audio broadcasts! Type /glittertag, /gtag, or /gpod!",
-    "Changelog":  "v2.1.1.2: Critical FontAtlas stability fix! Fonts are now lazy-loaded on demand (max 8 active, compact glyph ranges) instead of packing all 23 fonts at once — prevents Dalamud UI text disappearing or FontAtlas overflow crashes alongside other plugins!",
+    "Changelog":  "v2.1.2.0: Smart Depth-Sorting \u0026 Face/Body Occlusion (tags behind your character never cover your face!) + 3x Faster GlitterPod Live Sync (2s fast-poll, 0s instant publish, background pre-upload of next queued track, +180ms beat sync) + Pro Perceptual Logarithmic Volume Curve (1-100% smooth quiet-to-club range!) + softer 7.5fps butterfly flutter!",
     "Tags":  [
                  "nameplate",
                  "glitter",
@@ -26,5 +26,5 @@
     "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
     "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
     "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
-    "LastUpdate":  1798482520
+    "LastUpdate":  1798484340
 }]

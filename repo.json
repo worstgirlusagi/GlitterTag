@@ -1,36 +1,30 @@
-[
-    {
-        "Author":  "Usagi \u0026 Miku",
-        "Name":  "GlitterTag",
-        "InternalName":  "GlitterTag",
-        "AssemblyVersion":  "2.1.0.1",
-        "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Honorific-style rotating titles, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and Y2K/Frutiger Aero vibes! Features 5 switchable Studio UI skins (incl. Apple iOS Liquid Glass Aero \u0026 Magical Girl), automatic Camera Zoom Scaling, FFXIV QoL, Saved Presets, Copy Style Only, 23 bundled fonts, and 16 animated themes. Type /glittertag or /gtag to customize!",
-        "ApplicableVersion":  "any",
-        "RepoUrl":  "https://github.com/worstgirlusagi/GlitterTag",
-        "DalamudApiLevel":  15,
-        "LoadRequiredState":  0,
-        "LoadSync":  false,
-        "CanUnloadAsync":  false,
-        "LoadPriority":  0,
-        "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter \u0026 Y2K vibes!",
-        "AcceptsFeedback":  true,
-        "Changelog":  "v2.1.0.1: Temporarily locked experimental MP3/GlitterPod feature while it is being redesigned for a future update.",
-        "IconUrl":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/images/icon.png",
-        "Tags":  [
-                     "nameplate",
-                     "glitter",
-                     "y2k",
-                     "oc",
-                     "cosmetic",
-                     "ui",
-                     "aesthetic"
-                 ],
-        "IsHide":  false,
-        "IsTestingExclusive":  false,
-        "DownloadCount":  0,
-        "LastUpdate":  1798427264,
-        "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
-        "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
-        "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip"
-    }
-]
+{
+    "Author":  "Usagi \u0026 Miku",
+    "Name":  "GlitterTag",
+    "InternalName":  "GlitterTag",
+    "AssemblyVersion":  "2.1.1.0",
+    "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter, Y2K vibes \u0026 GlitterPod iPod DJ player!",
+    "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Honorific-style rotating titles, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and the secret GlitterPod (/gpod) Classic iPod DJ player with Pickles Playlist Editor sync, DJ Queue, Mini Lock Screen \u0026 cross-map/dungeon live audio broadcasts! Type /glittertag, /gtag, or /gpod!",
+    "Changelog":  "v2.1.1.0: GlitterPod (/gpod \u0026 MP3 button) LIVE! Authentic 6th Gen iPod Classic with 4 glossy 3D shells, 5 Y2K charms + silver chain, instant Pickles Playlist Editor integration, DJ Queue (Shuffle/Loop, zero redraw!), Mini Lock Screen with smooth transition, cross-map/dungeon live broadcasts, friend auto-discovery, LIVE DJ nameplate status, and optional Follow Sit/Doze Height toggle!",
+    "Tags":  [
+                 "nameplate",
+                 "glitter",
+                 "y2k",
+                 "oc",
+                 "cosmetic",
+                 "ui",
+                 "aesthetic"
+             ],
+    "ApplicableVersion":  "any",
+    "DalamudApiLevel":  15,
+    "LoadRequiredState":  0,
+    "LoadSync":  false,
+    "CanUnloadAsync":  false,
+    "SupportsProfiles":  true,
+    "RepoUrl":  "https://github.com/worstgirlusagi/GlitterTag",
+    "IconUrl":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/images/icon.png",
+    "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
+    "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
+    "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
+    "LastUpdate":  1798481551
+}

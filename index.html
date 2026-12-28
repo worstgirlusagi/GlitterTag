@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GlitterTag — FFXIV Y2K &amp; Frutiger Aero Nameplate Plugin</title>
+  <meta name="description" content="Cute animated Y2K, Sanrio & Frutiger Aero nameplates for Final Fantasy XIV (Dalamud API 15) with live auto-sync, 12 letter animations, zero-login Spotify/Apple Music/YT Music/SoundCloud Now Playing & 36 classic MSN emoticons." />
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { transition: background 0.35s ease, color 0.3s ease; }
+
+    /* Skin 1: Aero iOS Liquid Glass */
+    body.skin-aero {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.45), transparent 42%),
+        radial-gradient(circle at 84% 18%, rgba(167, 243, 208, 0.42), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(125, 211, 252, 0.38), transparent 50%),
+        linear-gradient(160deg, #dff5ff 0%, #c7ebff 48%, #e2f9f5 100%);
+      color: #072a42;
+    }
+    .skin-aero .carrd-shell {
+      background: rgba(242, 251, 255, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px rgba(14, 116, 174, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+    }
+    .skin-aero .glass-card {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 6px 20px rgba(14, 116, 174, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+    }
+    .skin-aero .top-bar {
+      background: linear-gradient(90deg, rgba(14, 154, 245, 0.90), rgba(56, 217, 224, 0.88));
+      border-radius: 18px 18px 10px 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .skin-aero .top-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 50% 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.08));
+      pointer-events: none;
+    }
+    .skin-aero .accent-btn {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35), inset 0 1px 0 rgba(255,255,255,0.55);
+      border-radius: 999px;
+    }
+    .skin-aero .muted-txt { color: #2b6080; }
+    .skin-aero .accent-txt { color: #0284c7; }
+
+    /* Skin 2: Y2K Pink 98 */
+    body.skin-pink {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 79, 163, 0.25), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(125, 211, 252, 0.25), transparent 45%),
+        linear-gradient(155deg, #fce7f3 0%, #f3e8ff 50%, #e0f2fe 100%);
+      color: #231333;
+    }
+    .skin-pink .carrd-shell {
+      background: #ece7f4;
+      border: 2px solid #403254;
+      box-shadow: 6px 6px 0 rgba(64, 50, 84, 0.22), inset 2px 2px 0 #ffffff, inset -2px -2px 0 #9b91b0;
+      border-radius: 6px;
+    }
+    .skin-pink .glass-card {
+      background: #f8f5fc;
+      border: 1.5px solid #9b91b0;
+      box-shadow: inset 1.5px 1.5px 0 #ffffff, inset -1.5px -1.5px 0 #c5bdd6;
+      border-radius: 4px;
+    }
+    .skin-pink .top-bar {
+      background: linear-gradient(90deg, #ff4fa3, #4cc9ff);
+      border-radius: 2px;
+    }
+    .skin-pink .accent-btn {
+      background: linear-gradient(90deg, #ff1e9c, #ec4899);
+      color: #ffffff;
+      border: 1.5px solid #590d38;
+      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.6), 3px 3px 0 rgba(89, 13, 56, 0.25);
+      border-radius: 4px;
+    }
+    .skin-pink .muted-txt { color: #5c4f75; }
+    .skin-pink .accent-txt { color: #db2777; }
+
+    /* Skin 3: Magical Girl */
+    body.skin-magical {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 110, 180, 0.35), transparent 42%),
+        radial-gradient(circle at 80% 25%, rgba(253, 224, 71, 0.28), transparent 45%),
+        linear-gradient(160deg, #fff0f7 0%, #ffe0f0 55%, #fff7d6 100%);
+      color: #4f123a;
+    }
+    .skin-magical .carrd-shell {
+      background: rgba(255, 245, 251, 0.94);
+      border: 2px solid #f472b6;
+      box-shadow: 0 18px 45px rgba(244, 114, 182, 0.25), inset 0 0 0 3px rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+    }
+    .skin-magical .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #fbcfe8;
+      box-shadow: 0 6px 16px rgba(244, 114, 182, 0.12);
+      border-radius: 16px;
+    }
+    .skin-magical .top-bar {
+      background: linear-gradient(90deg, #ff4fa3, #facc15);
+      border-radius: 16px 16px 10px 10px;
+    }
+    .skin-magical .accent-btn {
+      background: linear-gradient(90deg, #ff3b9a, #f472b6);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(255, 59, 154, 0.35);
+      border-radius: 999px;
+    }
+    .skin-magical .muted-txt { color: #9d4177; }
+    .skin-magical .accent-txt { color: #e11d74; }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.25); opacity: 0.55; }
+    }
+    .dot-pulse { animation: pulseDot 1.8s infinite ease-in-out; }
+  </style>
+</head>
+<body class="skin-aero min-h-screen py-6 px-3 sm:px-6 antialiased">
+  <div class="max-w-3xl mx-auto carrd-shell p-3 sm:p-5 space-y-5">
+
+    <!-- Top Window / Carrd Title Bar + Live Skin Switcher -->
+    <div class="top-bar px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white">
+      <div class="flex items-center gap-2 font-bold text-sm tracking-wide relative z-10">
+        <img src="images/icon.png" alt="GlitterTag Icon" class="w-6 h-6 rounded-md shadow" />
+        <span>GlitterTag.exe — v2.0.0.0</span>
+        <span class="text-[11px] font-normal bg-white/20 px-2 py-0.5 rounded-full">Dalamud API 15</span>
+      </div>
+      <div class="flex items-center gap-1.5 relative z-10 text-xs">
+        <span class="opacity-85 hidden sm:inline">Skin:</span>
+        <button onclick="setSkin('aero')"    id="btn-aero"    class="px-2.5 py-0.5 rounded-full bg-white/35 hover:bg-white/45 font-semibold cursor-pointer transition">Aero Glass</button>
+        <button onclick="setSkin('pink')"    id="btn-pink"    class="px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/35 font-semibold cursor-pointer transition">Pink 98</button>
+        <button onclick="setSkin('magical')" id="btn-magical" class="px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/35 font-semibold cursor-pointer transition">Magical</button>
+      </div>
+    </div>
+
+    <!-- Hero Section with Live Interactive Multi-Theme Banner -->
+    <div class="glass-card p-5 sm:p-6 text-center space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-black/5">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="dot-pulse absolute inline-flex h-full w-full rounded-full bg-pink-500"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pink-500"></span>
+        </span>
+        <span>FFXIV Custom Nameplate Studio • Free &amp; Open Source</span>
+      </div>
+
+      <!-- Live 60fps Interactive Theme Demo Banner -->
+      <div class="rounded-2xl overflow-hidden border border-white/30 shadow-inner bg-[#0c0717]">
+        <canvas id="heroCanvas" class="w-full block" style="height: 162px;"></canvas>
+        <div class="px-3 py-2 bg-black/60 border-t border-white/10 flex flex-wrap items-center justify-center gap-1.5 text-[11px]">
+          <span class="text-white/60 mr-1 font-semibold">Live Demo:</span>
+          <button onclick="setDemo('aero')"   data-demo="aero"   class="demo-btn px-2 py-0.5 rounded-full font-bold cursor-pointer transition">🫧 Frutiger Aero</button>
+          <button onclick="setDemo('y2k')"    data-demo="y2k"    class="demo-btn px-2 py-0.5 rounded-full font-bold cursor-pointer transition">🦋 Cyber Y2K</button>
+          <button onclick="setDemo('kuromi')" data-demo="kuromi" class="demo-btn px-2 py-0.5 rounded-full font-bold cursor-pointer transition">🖤 Kuromi</button>
+          <button onclick="setDemo('melody')" data-demo="melody" class="demo-btn px-2 py-0.5 rounded-full font-bold cursor-pointer transition">🐰 My Melody</button>
+          <button onclick="setDemo('mew')"    data-demo="mew"    class="demo-btn px-2 py-0.5 rounded-full font-bold cursor-pointer transition">🌸 Psychic Mew</button>
+          <button onclick="setDemo('hacked')" data-demo="hacked" class="demo-btn px-2 py-0.5 rounded-full font-bold cursor-pointer transition">💀 Hacked</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5 max-w-xl mx-auto">
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Make Your FFXIV Nameplate Sparkle ✨</h1>
+        <p class="text-sm muted-txt leading-relaxed">
+          Cute animated Y2K, Sanrio &amp; Frutiger Aero nameplates with live auto-sync, 12 letter animations,
+          zero-login Spotify, Apple Music, YouTube Music &amp; SoundCloud Now Playing, and 36 classic MSN emoticons!
+        </p>
+      </div>
+
+      <!-- 1-Click Copy Custom Repo CTA -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+        <button id="copyRepoBtn" onclick="copyRepo()" class="accent-btn px-5 py-2.5 text-sm font-bold cursor-pointer transition hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2">
+          <span>📋 Copy Dalamud Repo URL</span>
+        </button>
+        <a href="#install" class="px-4 py-2.5 text-xs font-bold rounded-full border border-current/20 hover:bg-black/5 transition">
+          How to Install ↓
+        </a>
+      </div>
+
+      <div class="text-[11px] font-mono muted-txt bg-black/5 rounded-lg px-3 py-1.5 break-all select-all">
+        https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/repo.json
+      </div>
+    </div>
+
+    <!-- Highlights Grid (v2.0 Features) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="glass-card p-4 space-y-1">
+        <div class="text-sm font-extrabold accent-txt">✨ 16 Animated Themes + Mix &amp; Match</div>
+        <p class="text-xs muted-txt leading-relaxed">
+          Cyber Y2K, Frutiger Aero, Kuromi, My Melody, Hello Kitty, Psychic Mew, Alien Superstar, Chrome Y2K, Cafe Cutie &amp; more — plus Mix &amp; Match ornaments and optional glossy pill backdrops!
+        </p>
+      </div>
+      <div class="glass-card p-4 space-y-1">
+        <div class="text-sm font-extrabold accent-txt">🎵 Zero-Login Music Now Playing + 36 MSN Emoticons</div>
+        <p class="text-xs muted-txt leading-relaxed">
+          Displays <b>Listening to Artist - Song</b> directly from Spotify, Apple Music, YouTube Music &amp; SoundCloud — with a Discord-style classic MSN emoticon slot &amp; customizable status dot color!
+        </p>
+      </div>
+      <div class="glass-card p-4 space-y-1">
+        <div class="text-sm font-extrabold accent-txt">⚡ 12 Letter Animations &amp; 23 Bundled Fonts</div>
+        <p class="text-xs muted-txt leading-relaxed">
+          Hacked (Ultra Glitch), Kawaii Bounce, Bass Drop, Cyber Type, Rainbow Cyber, Floating Dream, Cyber Decode, Jelly Wobble &amp; Heartbeat — synced live to friends!
+        </p>
+      </div>
+      <div class="glass-card p-4 space-y-1">
+        <div class="text-sm font-extrabold accent-txt">🫧 5 Studio Skins + FFXIV QoL &amp; Presets</div>
+        <p class="text-xs muted-txt leading-relaxed">
+          Switch between Aero iOS Glass, Pink 98, MSN Blue, Dark 98 &amp; Magical Girl. Auto-Hide in Combat/Duty, /gpose toggle, Viewer Mode, Saved Presets &amp; Copy Style Only!
+        </p>
+      </div>
+    </div>
+
+    <!-- Real In-Game Screenshots Gallery -->
+    <div class="glass-card p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-extrabold accent-txt">📸 In-Game Screenshots</h2>
+        <span class="text-[11px] muted-txt">Click any photo to enlarge</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <figure onclick="openLightbox('gallery/shot_aero_melody.jpg', 'Frutiger Aero + My Melody synced live with Music Now Playing & MSN Emoticons!')"
+          class="group cursor-pointer rounded-xl overflow-hidden border border-white/50 shadow-sm bg-black/10">
+          <img src="gallery/shot_aero_melody.jpg" alt="Frutiger Aero and My Melody synced live" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300" />
+          <figcaption class="p-2 text-[11px] font-semibold text-center muted-txt">🫧 Frutiger Aero &amp; My Melody Live Sync</figcaption>
+        </figure>
+        <figure onclick="openLightbox('gallery/shot_cyber_y2k.jpg', 'Cyber Y2K theme with animated pink chrome butterflies & sparkles!')"
+          class="group cursor-pointer rounded-xl overflow-hidden border border-white/50 shadow-sm bg-black/10">
+          <img src="gallery/shot_cyber_y2k.jpg" alt="Cyber Y2K theme in-game" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300" />
+          <figcaption class="p-2 text-[11px] font-semibold text-center muted-txt">🦋 Cyber Y2K Showcase</figcaption>
+        </figure>
+        <figure onclick="openLightbox('gallery/shot_sad_boys.jpg', 'Sad Boys 2002 vaporwave animated pixel ornaments in-game!')"
+          class="group cursor-pointer rounded-xl overflow-hidden border border-white/50 shadow-sm bg-black/10">
+          <img src="gallery/shot_sad_boys.jpg" alt="Sad Boys 2002 vaporwave theme in-game" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300" />
+          <figcaption class="p-2 text-[11px] font-semibold text-center muted-txt">💾 Sad Boys 2002 Vaporwave</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 16 Themes Tag Strip -->
+    <div class="glass-card p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-extrabold accent-txt">🎀 All 16 Included Themes</h2>
+        <span class="text-[11px] muted-txt">100% Free • Auto-Synced Live</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+        <span class="px-2.5 py-1 rounded-full bg-pink-500/15 text-pink-700">🦋 Cyber Y2K</span>
+        <span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700">🫧 Frutiger Aero</span>
+        <span class="px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-700">🖤 Kuromi</span>
+        <span class="px-2.5 py-1 rounded-full bg-pink-400/15 text-pink-700">🌸 Psychic Mew</span>
+        <span class="px-2.5 py-1 rounded-full bg-rose-400/15 text-rose-700">🐰 My Melody</span>
+        <span class="px-2.5 py-1 rounded-full bg-red-400/15 text-red-700">🎀 Hello Kitty</span>
+        <span class="px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-700">🛸 Alien Superstar</span>
+        <span class="px-2.5 py-1 rounded-full bg-slate-500/15 text-slate-700">💿 Chrome Y2K</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-800">🍓 Cafe Cutie</span>
+        <span class="px-2.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-700">🌙 Magical Girl</span>
+        <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-800">🪽 Angel</span>
+        <span class="px-2.5 py-1 rounded-full bg-lime-500/15 text-lime-800">🎸 Scene Emo</span>
+        <span class="px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-800">🐹 Hamtaro</span>
+        <span class="px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-800">🚬 Smoke Killer</span>
+        <span class="px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-800">💾 Sad Boys</span>
+        <span class="px-2.5 py-1 rounded-full bg-pink-500/15 text-pink-700">⭐ Online Status</span>
+      </div>
+    </div>
+
+    <!-- 3-Step Installation Guide -->
+    <div id="install" class="glass-card p-4 sm:p-5 space-y-3">
+      <h2 class="text-sm font-extrabold accent-txt">💻 How to Install in FFXIV (Dalamud)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-black/5 space-y-1">
+          <div class="font-extrabold accent-txt">Step 1</div>
+          <p class="muted-txt">Type <b>/xlsettings</b> in game chat and open the <b>Experimental</b> tab.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-black/5 space-y-1">
+          <div class="font-extrabold accent-txt">Step 2</div>
+          <p class="muted-txt">Paste the Repo URL into <b>Custom Plugin Repositories</b>, click <b>+</b> and <b>Save</b>.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-black/5 space-y-1">
+          <div class="font-extrabold accent-txt">Step 3</div>
+          <p class="muted-txt">Open <b>/xlplugins</b>, search <b>GlitterTag</b>, install, and type <b>/gtag</b>!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transparent AI-Assisted Dev Disclaimer -->
+    <div class="glass-card p-3.5 text-center space-y-1.5">
+      <div class="text-xs font-bold accent-txt">🤖 Transparency Note — AI-Assisted Development</div>
+      <p class="text-[11px] muted-txt leading-relaxed max-w-xl mx-auto">
+        GlitterTag is a passion project designed and curated by <b>Usagi</b> with AI-assisted programming.
+        It is 100% free, open-source, and made just for fun in Eorzea — bug reports, suggestions, and feedback are always welcome!
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center text-xs muted-txt pb-1 flex flex-wrap items-center justify-center gap-2">
+      <span>Made with 💖 by <b>Usagi &amp; Miku</b></span>
+      <span>•</span>
+      <a href="https://github.com/worstgirlusagi/GlitterTag" target="_blank" class="underline hover:opacity-80 font-semibold">GitHub: worstgirlusagi/GlitterTag</a>
+      <span>•</span>
+      <span>Viewer Mode ON by default</span>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-3xl w-full space-y-2 text-center" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="" class="max-h-[82vh] mx-auto rounded-2xl shadow-2xl border border-white/25" />
+      <p id="lbCap" class="text-xs text-white/90 font-semibold"></p>
+      <button onclick="closeLightbox()" class="px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer">Close ✕</button>
+    </div>
+  </div>
+
+  <script>
+    const REPO_URL = 'https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/repo.json';
+
+    function setSkin(name) {
+      document.body.className = `skin-${name} min-h-screen py-6 px-3 sm:px-6 antialiased`;
+      ['aero', 'pink', 'magical'].forEach(s => {
+        const b = document.getElementById('btn-' + s);
+        b.style.background = (s === name) ? 'rgba(255,255,255,0.38)' : 'rgba(255,255,255,0.14)';
+      });
+    }
+
+    function copyRepo() {
+      const btn = document.getElementById('copyRepoBtn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(REPO_URL).catch(() => {});
+      }
+      btn.innerHTML = '<span>✨ Repo URL Copied!</span>';
+      setTimeout(() => { btn.innerHTML = '<span>📋 Copy Dalamud Repo URL</span>'; }, 2200);
+    }
+
+    function openLightbox(src, cap) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCap').textContent = cap;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+    }
+
+    // Live 60fps Interactive Multi-Theme Banner
+    const c = document.getElementById('heroCanvas');
+    const ctx = c.getContext('2d');
+    let t = 0, last = performance.now();
+
+    const DEMOS = {
+      aero: {
+        word: 'GlitterTag', sub: 'Listening to Charli xcx - 360', icon: '🎵',
+        c1: '#38bdf8', c2: '#e0f2fe', outline: '#082f49', glow: 'rgba(56,189,248,0.85)',
+        dot: '#ff4da6', pillBg: 'rgba(56,189,248,0.28)', pillBorder: 'rgba(224,242,254,0.88)',
+        bg1: '#071524', bg2: '#0d2942', fx: 'bubbles'
+      },
+      y2k: {
+        word: 'Usagi', sub: 'Listening to NewJeans - Super Shy', icon: '🎵',
+        c1: '#ff2da8', c2: '#fff0fa', outline: '#2a041a', glow: 'rgba(255,45,168,0.88)',
+        dot: '#ff4da6', pillBg: 'rgba(255,45,168,0.24)', pillBorder: 'rgba(255,168,220,0.85)',
+        bg1: '#140618', bg2: '#260b2c', fx: 'hearts'
+      },
+      kuromi: {
+        word: 'Kuromi', sub: 'In RP', icon: '😈',
+        c1: '#c084fc', c2: '#ff3d9a', outline: '#190426', glow: 'rgba(192,132,252,0.88)',
+        dot: '#22d35b', pillBg: 'rgba(20,8,34,0.75)', pillBorder: 'rgba(192,132,252,0.85)',
+        bg1: '#0d0618', bg2: '#1f0a30', fx: 'stars'
+      },
+      melody: {
+        word: 'Milo', sub: 'Listening to Doja Cat - slide', icon: '🌈',
+        c1: '#ff85c0', c2: '#fff7fb', outline: '#521436', glow: 'rgba(255,133,192,0.90)',
+        dot: '#ff4da6', pillBg: 'rgba(255,180,220,0.32)', pillBorder: 'rgba(255,235,245,0.90)',
+        bg1: '#1a0a18', bg2: '#2d1228', fx: 'hearts'
+      },
+      mew: {
+        word: 'Psychic Mew', sub: 'AFK', icon: '🌙',
+        c1: '#ff9ad5', c2: '#7dd3fc', outline: '#290826', glow: 'rgba(255,154,213,0.88)',
+        dot: '#facc15', pillBg: null, pillBorder: null,
+        bg1: '#120820', bg2: '#1e1036', fx: 'orbit'
+      },
+      hacked: {
+        word: 'Hacked', sub: 'Listening to Bladee - Be Nice 2 Me', icon: '🎵',
+        c1: '#00ff9d', c2: '#ff1e9c', outline: '#04120c', glow: 'rgba(0,255,157,0.75)',
+        dot: '#00ff9d', pillBg: 'rgba(6,14,12,0.78)', pillBorder: 'rgba(0,255,157,0.80)',
+        bg1: '#050c0a', bg2: '#0d1b18', fx: 'hacked'
+      }
+    };
+
+    let curDemo = 'aero';
+    function setDemo(id) {
+      curDemo = id;
+      document.querySelectorAll('.demo-btn').forEach(b => {
+        const on = b.dataset.demo === id;
+        b.style.background = on ? '#ffffff' : 'rgba(255,255,255,0.12)';
+        b.style.color = on ? '#0f172a' : '#f8fafc';
+      });
+    }
+    setDemo('aero');
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = c.getBoundingClientRect().width || 600;
+      c.width = Math.floor(w * dpr);
+      c.height = Math.floor(162 * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function drawStar(x, y, r, a, col) {
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(x - r, y); ctx.lineTo(x + r, y);
+      ctx.moveTo(x, y - r); ctx.lineTo(x, y + r);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBubble(x, y, r, a) {
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle = 'rgba(125,211,252,0.22)';
+      ctx.strokeStyle = 'rgba(224,242,254,0.85)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(x - r*0.32, y - r*0.32, r*0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const HACK_CHARS = '#@%01$X!&?*/+';
+
+    function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      t += dt;
+
+      const W = c.getBoundingClientRect().width || 600;
+      const H = 162;
+      const d = DEMOS[curDemo];
+
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, d.bg1);
+      bg.addColorStop(0.5, d.bg2);
+      bg.addColorStop(1, d.bg1);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      for (let i = 0; i < 16; i++) {
+        const sx = ((i * 71 + t * (14 + (i % 4) * 4)) % (W + 24)) - 12;
+        const sy = 14 + ((i * 43) % (H - 28)) + Math.sin(t * 2 + i) * 5;
+        const tw = 0.25 + 0.65 * Math.abs(Math.sin(t * 3 + i * 1.4));
+        if (d.fx === 'bubbles') {
+          const prog = ((t * 0.35 + i * 0.17) % 1);
+          drawBubble(sx, H - prog * H, 4 + (i % 4) * 2, Math.sin(prog * Math.PI) * 0.85);
+        } else {
+          drawStar(sx, sy, 3 + (i % 3) * 1.5, tw, i % 2 === 0 ? d.c1 : d.c2);
+        }
+      }
+
+      const word = d.word;
+      ctx.font = '900 40px "Segoe UI", system-ui, sans-serif';
+      const tw = ctx.measureText(word).width;
+      const py = 24;
+      const ph = 58;
+
+      if (d.pillBg) {
+        const px = (W - tw) * 0.5 - 26;
+        const pw = tw + 52;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(px, py, pw, ph, 29);
+        ctx.fillStyle = d.pillBg;
+        ctx.fill();
+        ctx.strokeStyle = d.pillBorder;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.roundRect(px + 10, py + 3, pw - 20, ph * 0.44, 15);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      if (d.fx === 'orbit') {
+        const oa = t * 1.8;
+        const ox = W * 0.5 + Math.cos(oa) * (tw * 0.62 + 22);
+        const oy = py + ph * 0.5 + Math.sin(oa) * 26;
+        drawStar(ox, oy, 9, 0.95, '#ff9ad5');
+        drawStar(ox - Math.cos(oa - 0.3) * 14, oy - Math.sin(oa - 0.3) * 8, 5, 0.7, '#7dd3fc');
+      }
+
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      let cx = (W - tw) * 0.5;
+      const tickFast = Math.floor(t * 18);
+      const hackBurst = d.fx === 'hacked' && ((t * 1.35) % 1.0) > 0.52;
+
+      for (let i = 0; i < word.length; i++) {
+        let ch = word[i];
+        const cw = ctx.measureText(ch).width;
+        let ox = 0, oy = Math.sin(t * 3.2 - i * 0.55) * 3.2;
+        const mix = 0.5 + 0.5 * Math.sin(t * 3.5 - i * 0.6);
+        let fillCol = mix > 0.55 ? d.c2 : d.c1;
+
+        if (d.fx === 'hacked') {
+          const h = ((i * 97 + tickFast * 37) & 31);
+          oy = 0;
+          if (hackBurst && h < 7) {
+            ch = HACK_CHARS[(i * 13 + tickFast) % HACK_CHARS.length];
+            ox = ((h % 5) - 2) * 3.0;
+            oy = (((h >> 1) % 5) - 2) * 2.5;
+            fillCol = (h & 1) ? '#00ff9d' : '#ffffff';
+          }
+          if (hackBurst || h < 5) {
+            ctx.save();
+            ctx.globalAlpha = 0.78;
+            ctx.fillStyle = '#00f0ff'; ctx.fillText(ch, cx + ox - 3, py + ph * 0.52 + oy);
+            ctx.fillStyle = '#ff1e9c'; ctx.fillText(ch, cx + ox + 3, py + ph * 0.52 + oy);
+            ctx.restore();
+          }
+        }
+
+        ctx.save();
+        ctx.shadowColor = d.glow;
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = d.outline;
+        ctx.strokeText(ch, cx + ox, py + ph * 0.52 + oy);
+        ctx.fillStyle = fillCol;
+        ctx.fillText(ch, cx + ox, py + ph * 0.52 + oy);
+        ctx.restore();
+        cx += cw;
+      }
+
+      const fullStatus = `${d.icon} ${d.sub}`;
+      ctx.font = '600 13px "Segoe UI", system-ui, sans-serif';
+      const txtW = ctx.measureText(fullStatus).width;
+      const dotR = 4.5, padX = 12, dotGap = 8;
+      const pillW = padX + dotR * 2 + dotGap + txtW + padX;
+      const pillH = 26;
+      const sx = (W - pillW) * 0.5;
+      const sy = 98;
+      const midY = sy + pillH * 0.5;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(sx, sy, pillW, pillH, pillH * 0.5);
+      ctx.fillStyle = 'rgba(12, 8, 24, 0.84)';
+      ctx.fill();
+      ctx.strokeStyle = d.dot;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      const pulse = 0.85 + 0.15 * Math.sin(t * 4.5);
+      const dotX = sx + padX + dotR;
+      ctx.beginPath();
+      ctx.arc(dotX, midY, 6.5 * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = d.dot + '44';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(dotX, midY, dotR, 0, Math.PI * 2);
+      ctx.fillStyle = d.dot;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(dotX - 1.4, midY - 1.4, 1.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#fff5fb';
+      ctx.fillText(fullStatus, dotX + dotR + dotGap, midY + 0.5);
+      ctx.restore();
+
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

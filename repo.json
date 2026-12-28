@@ -3,7 +3,7 @@
         "Author":  "Usagi \u0026 Miku",
         "Name":  "GlitterTag",
         "InternalName":  "GlitterTag",
-        "AssemblyVersion":  "2.0.1.0",
+        "AssemblyVersion":  "2.0.2.0",
         "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Honorific-style rotating titles, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and Y2K/Frutiger Aero vibes! Features 5 switchable Studio UI skins (incl. Apple iOS Liquid Glass Aero \u0026 Magical Girl), automatic Camera Zoom Scaling, FFXIV QoL (Auto-Hide in Combat/Duty \u0026 /gpose toggle), Saved Presets, Copy Style Only, 23 bundled fonts, and 16 animated themes. Type /glittertag or /gtag to customize!",
         "ApplicableVersion":  "any",
         "RepoUrl":  "https://github.com/worstgirlusagi/GlitterTag",
@@ -14,7 +14,7 @@
         "LoadPriority":  0,
         "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter \u0026 Y2K vibes!",
         "AcceptsFeedback":  true,
-        "Changelog":  "v2.0.1.0: Added Honorific-style Title Rotation (cycle up to 10 titles smoothly with 3s-60s interval, synced live to friends with zero extra server load!) + Fixed custom subtitle text being overwritten when switching themes (your custom text/Aethergram now stays saved permanently!).",
+        "Changelog":  "v2.0.2.0 Bugfix \u0026 Smoothness Pass: Fixed ImGui assertion warning in Colors tab, eliminated 390ms UI hitches when dragging sliders/Hue Wheel via debounced config saves, made Media Player Filter switching instant \u0026 non-blocking, removed per-frame UI allocations, and added null-safety guards for v1.x migrations!",
         "IconUrl":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/images/icon.png",
         "Tags":  [
                      "nameplate",
@@ -28,7 +28,7 @@
         "IsHide":  false,
         "IsTestingExclusive":  false,
         "DownloadCount":  0,
-        "LastUpdate":  1798412086,
+        "LastUpdate":  1798414061,
         "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
         "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip"

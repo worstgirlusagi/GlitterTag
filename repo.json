@@ -2,10 +2,10 @@
     "Author":  "Usagi \u0026 Miku",
     "Name":  "GlitterTag",
     "InternalName":  "GlitterTag",
-    "AssemblyVersion":  "2.1.2.1",
+    "AssemblyVersion":  "2.1.2.2",
     "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter, Y2K vibes \u0026 GlitterPod iPod DJ player!",
     "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Honorific-style rotating titles, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and the secret GlitterPod (/gpod) Classic iPod DJ player with Pickles Playlist Editor sync, DJ Queue, Mini Lock Screen \u0026 cross-map/dungeon live audio broadcasts! Type /glittertag, /gtag, or /gpod!",
-    "Changelog":  "v2.1.2.1: Critical hotfix for instant crash when clicking \u0027All Music Mods\u0027, \u0027Pickles Playlists\u0027, or \u0027Loop: ON/OFF\u0027 in GlitterPod + NEW Live Listeners display showing who is tuned into your broadcast in real time!",
+    "Changelog":  "v2.1.2.2: Added combined \u0027★ All Songs\u0027 view at the top of GlitterPod DJ Broadcast (browse \u0026 search all your songs across all Pickles playlists/mods in one continuous list, just like Pulsar!)",
     "Tags":  [
                  "nameplate",
                  "glitter",
@@ -26,5 +26,5 @@
     "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
     "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
     "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
-    "LastUpdate":  1798512123
+    "LastUpdate":  1798512705
 }]

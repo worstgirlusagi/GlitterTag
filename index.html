@@ -157,7 +157,7 @@
           <span class="dot-pulse absolute inline-flex h-full w-full rounded-full bg-pink-500"></span>
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pink-500"></span>
         </span>
-        <span>FFXIV Custom Nameplate Studio • Free &amp; Open Source</span>
+        <span>FFXIV Custom Nameplate Studio + GlitterPod v3.0 • Free &amp; Open Source</span>
       </div>
 
       <!-- Live 60fps Interactive Theme Demo Banner (100% Authentic In-Game Sprites!) -->
@@ -218,9 +218,9 @@
         </p>
       </div>
       <div class="glass-card p-4 space-y-1">
-        <div class="text-sm font-extrabold accent-txt">🫧 5 Studio Skins + FFXIV QoL &amp; Presets</div>
+        <div class="text-sm font-extrabold accent-txt">🫧 Redesigned Sidebar HUD + 5 Studio Skins</div>
         <p class="text-xs muted-txt leading-relaxed">
-          Switch between Aero iOS Glass, Pink 98, MSN Blue, Dark 98 &amp; Magical Girl. Auto-Hide in Combat/Duty, /gpose toggle, Viewer Mode, Saved Presets &amp; Copy Style Only!
+          Clean 7-category sidebar HUD across Aero iOS Glass, Pink 98, MSN Blue, Dark 98 &amp; Magical Girl. Auto-Hide in Combat/Duty, /gpose toggle, Viewer Mode, Saved Presets &amp; Real-Time Update Notifier!
         </p>
       </div>
     </div>
@@ -295,33 +295,47 @@
       </div>
     </div>
 
-    <!-- GlitterPod v2.1.1 — Secret Classic iPod DJ Player Showcase (REAL In-Game Props!) -->
+    <!-- GlitterPod v3.0 — Secret Classic iPod DJ Player Showcase (REAL In-Game Props!) -->
     <div class="glass-card p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-pink-500/20 accent-txt border border-pink-400/30">NEW in v2.1.1 • /gpod or MP3 Button</span>
-          <h2 class="text-lg font-extrabold accent-txt mt-1">🎧 GlitterPod — Classic iPod DJ Player</h2>
+          <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-pink-500/20 accent-txt border border-pink-400/30">MEGA UPDATE v3.0 • /gpod or MP3 Button</span>
+          <h2 class="text-lg font-extrabold accent-txt mt-1">🎧 GlitterPod v3.0 — Classic iPod DJ Player</h2>
         </div>
-        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
-          <button onclick="setPodShell('pink')" id="pod-btn-pink" class="px-2.5 py-1 rounded-full bg-pink-500 text-white cursor-pointer">Pink</button>
-          <button onclick="setPodShell('silver')" id="pod-btn-silver" class="px-2.5 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">Silver</button>
-          <button onclick="setPodShell('aero')" id="pod-btn-aero" class="px-2.5 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">Aero</button>
-          <button onclick="setPodShell('dark')" id="pod-btn-dark" class="px-2.5 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">Midnight</button>
+        <div class="flex flex-wrap gap-1 text-[10px] font-bold">
+          <button onclick="setPodShell('pink')" id="pod-btn-pink" class="px-2 py-1 rounded-full bg-pink-500 text-white cursor-pointer">Pink</button>
+          <button onclick="setPodShell('clear')" id="pod-btn-clear" class="px-2 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">Clear PCB</button>
+          <button onclick="setPodShell('aqua')" id="pod-btn-aqua" class="px-2 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">Aqua</button>
+          <button onclick="setPodShell('silver')" id="pod-btn-silver" class="px-2 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">Silver</button>
+          <button onclick="setPodShell('aero')" id="pod-btn-aero" class="px-2 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">Aero</button>
+          <button onclick="setPodShell('red')" id="pod-btn-red" class="px-2 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">RED</button>
+          <button onclick="setPodShell('u2')" id="pod-btn-u2" class="px-2 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">U2</button>
+          <button onclick="setPodShell('lavender')" id="pod-btn-lavender" class="px-2 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">Lavender</button>
+          <button onclick="setPodShell('mint')" id="pod-btn-mint" class="px-2 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">Mint</button>
+          <button onclick="setPodShell('dark')" id="pod-btn-dark" class="px-2 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer">Midnight</button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-        <!-- Real In-Game 3D iPod PNG Shell + Real Dangling Charm Preview -->
+        <!-- Real In-Game 3D iPod PNG Shell + Faceplate Deco Overlay + Real Dangling Charm Preview -->
         <div class="md:col-span-5 flex flex-col items-center justify-center py-2">
           <div class="relative inline-block select-none">
             <img id="podShellImg" src="images/ipod_pink.png" alt="GlitterPod Classic iPod Shell" class="w-44 sm:w-48 drop-shadow-2xl transition-all duration-200" />
+            <img id="podDecoImg" src="images/deco_strass_recreated.png" alt="Faceplate Deco" class="absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-200" />
             <!-- Mini realistic silver chain + real in-game charm -->
             <div class="absolute -bottom-7 left-5 flex flex-col items-center pointer-events-none">
               <div class="w-0.5 h-4 bg-gradient-to-b from-slate-200 via-slate-400 to-slate-200 rounded-full shadow"></div>
               <img id="podCharmImg" src="images/y2k_bf_0.png" alt="Charm" class="w-8 h-8 object-contain -mt-1 drop-shadow-lg animate-bounce" style="animation-duration: 3s;" />
             </div>
           </div>
-          <div class="mt-9 flex flex-wrap justify-center gap-1.5 text-[10px] font-bold">
+          <div class="mt-9 flex flex-wrap justify-center gap-1 text-[10px] font-bold">
+            <button onclick="setPodDeco('')" class="px-2 py-0.5 rounded-full bg-black/10 hover:bg-black/20 cursor-pointer">Clean</button>
+            <button onclick="setPodDeco('deco_strass_recreated.png')" class="px-2 py-0.5 rounded-full bg-pink-500/20 hover:bg-pink-500/30 cursor-pointer">💎 Strass HD</button>
+            <button onclick="setPodDeco('deco_stickers_3d.png')" class="px-2 py-0.5 rounded-full bg-black/10 hover:bg-black/20 cursor-pointer">✨ 3D Crystals</button>
+            <button onclick="setPodDeco('deco_stickers_kuromi.png')" class="px-2 py-0.5 rounded-full bg-black/10 hover:bg-black/20 cursor-pointer">😈 Kuromi</button>
+            <button onclick="setPodDeco('deco_stickers_mario_hd.png')" class="px-2 py-0.5 rounded-full bg-black/10 hover:bg-black/20 cursor-pointer">⭐ Mario</button>
+          </div>
+          <div class="mt-1.5 flex flex-wrap justify-center gap-1 text-[10px] font-bold">
             <button onclick="setPodCharm('y2k_bf_0')" class="px-2 py-0.5 rounded-full bg-black/10 hover:bg-black/20 cursor-pointer">🦋 Butterfly</button>
             <button onclick="setPodCharm('ch_tama_0')" class="px-2 py-0.5 rounded-full bg-black/10 hover:bg-black/20 cursor-pointer">🥚 Tama</button>
             <button onclick="setPodCharm('ku_mad_0')" class="px-2 py-0.5 rounded-full bg-black/10 hover:bg-black/20 cursor-pointer">😈 Kuromi</button>
@@ -330,27 +344,35 @@
           </div>
         </div>
 
-        <!-- How GlitterPod Works -->
+        <!-- How GlitterPod v3.0 Works -->
         <div class="md:col-span-7 space-y-2.5 text-xs">
           <p class="muted-txt leading-relaxed">
-            Built right inside GlitterTag! Type <b>/gpod</b> or click the secret <b>MP3</b> button to open an authentic 6th Gen iPod Classic with <b>isolated audio volume</b> (never lowers your FFXIV sound!).
+            Built right inside GlitterTag! Type <b>/gpod</b> or click the <b>GlitterPod</b> button to open an authentic 6th Gen iPod Classic with <b>isolated audio volume</b> (never lowers your FFXIV sound!), Click Wheel mechanical SFX &amp; global Cloudflare D1 sync!
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div class="p-2.5 rounded-xl bg-black/5 space-y-0.5">
-              <div class="font-extrabold accent-txt">⚡ Pickles Playlists &amp; Zero Redraw</div>
-              <p class="text-[11px] muted-txt">Reads your <b>Pickles Playlist Editor</b> playlists instantly (&lt;50ms) and plays tracks directly with <b>zero Penumbra redraws</b>.</p>
+              <div class="font-extrabold accent-txt">💿 Discover &amp; 2007 Cover Flow</div>
+              <p class="text-[11px] muted-txt">Browse live <b>New Releases</b>, <b>Top 25 Global</b> charts, and free YouTube Search with classic glossy Cover Flow!</p>
             </div>
             <div class="p-2.5 rounded-xl bg-black/5 space-y-0.5">
-              <div class="font-extrabold accent-txt">🔀 DJ Queue (Shuffle &amp; Loop)</div>
-              <p class="text-[11px] muted-txt">Queue songs across playlists with <b>+Q</b>, reorder, shuffle, loop, and skip — listeners follow every track change live!</p>
+              <div class="font-extrabold accent-txt">▶️ YouTube DJ &amp; PC Music Live</div>
+              <p class="text-[11px] muted-txt">Paste any YouTube video/playlist OR broadcast your <b>Spotify / Apple Music / Browser</b> live to friends with real album art!</p>
             </div>
             <div class="p-2.5 rounded-xl bg-black/5 space-y-0.5">
-              <div class="font-extrabold accent-txt">🌍 Cross-Map &amp; Dungeon Sync</div>
-              <p class="text-[11px] muted-txt">Added friends pop up automatically in <b>Join Live</b> — keep listening at 100% volume even across maps, houses, or Dungeons!</p>
+              <div class="font-extrabold accent-txt">📻 16 Iconic 24/7 Live MP3 Radios</div>
+              <p class="text-[11px] muted-txt"><b>Hunter.FM Pop2K</b>, <b>1.FM 2000s</b>, <b>Nightwave Plaza</b>, <b>SomaFM Groove Salad</b>, <b>Dance Wave!</b>, <b>OnlyHit K-Pop</b>, <b>R/a/dio</b> + 30,000+ search!</p>
             </div>
             <div class="p-2.5 rounded-xl bg-black/5 space-y-0.5">
-              <div class="font-extrabold accent-txt">🔒 Mini Lock Screen &amp; LIVE DJ Tag</div>
-              <p class="text-[11px] muted-txt">Minimize into a sleek dark lock-screen iPod with smooth dock memory, and show <b>LIVE DJ: Song</b> on your nameplate!</p>
+              <div class="font-extrabold accent-txt">🎤 Synced Lyrics &amp; Pickles DJ</div>
+              <p class="text-[11px] muted-txt">Tap cover art for real-time <b>LRCLIB Karaoke Lyrics</b>, plus instant &lt;50ms <b>Pickles Playlist Editor</b> &amp; DJ Queue sync!</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-black/5 space-y-0.5">
+              <div class="font-extrabold accent-txt">💎 10 Shells, 9 Decos &amp; 14 Charms</div>
+              <p class="text-[11px] muted-txt">Clear Atomic PCB, Aqua Glass, Strass HD, 3D Crystals, Kuromi &amp; Mario stickers, plus dangling metallic chain charms!</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-black/5 space-y-0.5">
+              <div class="font-extrabold accent-txt">🔒 4 Pocket Mini Lock Screens</div>
+              <p class="text-[11px] muted-txt">Choose <b>iOS 2007 Aqua</b>, <b>Frutiger Aero</b>, <b>Y2K Cyber LCD</b> or <b>Full Cover Art</b> in ultra-compact pocket size!</p>
             </div>
           </div>
         </div>
@@ -417,13 +439,19 @@
     function setPodShell(name) {
       const img = document.getElementById('podShellImg');
       if (img) img.src = `images/ipod_${name}.png`;
-      ['pink', 'silver', 'aero', 'dark'].forEach(s => {
+      ['pink', 'clear', 'aqua', 'silver', 'aero', 'red', 'u2', 'lavender', 'mint', 'dark'].forEach(s => {
         const b = document.getElementById('pod-btn-' + s);
         if (!b) return;
         b.className = (s === name)
-          ? 'px-2.5 py-1 rounded-full bg-pink-500 text-white cursor-pointer'
-          : 'px-2.5 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer';
+          ? 'px-2 py-1 rounded-full bg-pink-500 text-white cursor-pointer'
+          : 'px-2 py-1 rounded-full bg-black/10 hover:bg-black/15 cursor-pointer';
       });
+    }
+    function setPodDeco(file) {
+      const img = document.getElementById('podDecoImg');
+      if (!img) return;
+      if (!file) { img.style.opacity = '0'; }
+      else { img.src = `images/${file}`; img.style.opacity = '1'; }
     }
     function setPodCharm(sprite) {
       const img = document.getElementById('podCharmImg');

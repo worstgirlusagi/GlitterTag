@@ -2,10 +2,10 @@
     "Author":  "Usagi \u0026 Miku",
     "Name":  "GlitterTag",
     "InternalName":  "GlitterTag",
-    "AssemblyVersion":  "2.1.2.3",
+    "AssemblyVersion":  "2.1.2.4",
     "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter, Y2K vibes \u0026 GlitterPod iPod DJ player!",
     "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Honorific-style rotating titles, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and the secret GlitterPod (/gpod) Classic iPod DJ player with Pickles Playlist Editor sync, DJ Queue, Mini Lock Screen \u0026 cross-map/dungeon live audio broadcasts! Type /glittertag, /gtag, or /gpod!",
-    "Changelog":  "v2.1.2.3: Deep stability \u0026 clean-shutdown hardening (fault-proof Dispose, zero post-dispose audio callbacks, guarded unsafe posture lookup) + combined \u0027★ All Songs\u0027 view + Live Broadcast Listeners!",
+    "Changelog":  "v2.1.2.4: Fixed Viewer Mode privacy bug where joining or hosting a GlitterPod live broadcast caused a GlitterTag nameplate/status to appear over players who had \u0027Show My Own GlitterTag\u0027 turned OFF!",
     "Tags":  [
                  "nameplate",
                  "glitter",
@@ -26,5 +26,5 @@
     "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
     "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
     "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
-    "LastUpdate":  1798512888
+    "LastUpdate":  1798513699
 }]

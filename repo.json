@@ -1,11 +1,12 @@
-[{
+[
+{
     "Author":  "Usagi \u0026 Miku",
     "Name":  "GlitterTag",
     "InternalName":  "GlitterTag",
-    "AssemblyVersion":  "2.1.3.1",
+    "AssemblyVersion":  "2.2.0.0",
     "Punchline":  "Customize your FFXIV nameplate with cute animated icons, glitter, Y2K vibes \u0026 GlitterPod iPod DJ player!",
     "Description":  "Customize your FFXIV nameplate with cute animated icons, 12 letter animations, Honorific-style rotating titles, Mix \u0026 Match ornaments, Spotify/Apple Music/YT Music/SoundCloud Now Playing, 36 classic MSN emoticons, and the secret GlitterPod (/gpod) Classic iPod DJ player with Pickles Playlist Editor sync, DJ Queue, Mini Lock Screen \u0026 cross-map/dungeon live audio broadcasts! Type /glittertag, /gtag, or /gpod!",
-    "Changelog":  "v2.1.3.1: Pulsar-tight GlitterPod Live Broadcast Sync! Fixes first-JOIN not starting (auto-retries without needing Leave/Rejoin!), atomic track-switch snapshots (never mixes old URL with new timestamp!), live CurrentTime beat anchoring, and tight 1.2s drift auto-alignment!",
+    "Changelog":  "v2.2.0.0: Pulsar-Grade 100% Live Sync! New real-time Cloudflare BroadcastRoom server (zero stale cache), silent background pre-download of the next queued track (0.0s switch delay), RTT-calibrated ±15ms server clock, and synchronized scheduled 00:00.000 start so DJ \u0026 listeners hit the exact same beat together!",
     "Tags":  [
                  "nameplate",
                  "glitter",
@@ -26,5 +27,6 @@
     "DownloadLinkInstall":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
     "DownloadLinkUpdate":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
     "DownloadLinkTesting":  "https://raw.githubusercontent.com/worstgirlusagi/GlitterTag/main/latest.zip",
-    "LastUpdate":  1798516033
-}]
+    "LastUpdate":  1798518280
+}
+]
